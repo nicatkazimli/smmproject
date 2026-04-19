@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+/* --- 1. BASE STRUCTURE --- */
+.about-section {
+  position: relative;
+  background: #050505;
+  padding: 120px 20px;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  transition: opacity 0.8s ease;
+}
+
+.content-hidden { opacity: 0; }
+.content-ready { opacity: 1; }
+
+/* --- 2. PREMIUM LOCAL LOADER --- */
+.premium-luxury-loader {
+  position: absolute;
+  inset: 0;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loader-visual-wrapper {
+  position: relative;
+  text-align: center;
+}
+
+.glimmer-line {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, #facc15, transparent);
+  animation: glimmerSlide 2s infinite;
+}
+
+.reveal-text {
+  font-size: clamp(24px, 5vw, 42px);
+  font-weight: 800;
+  letter-spacing: 12px;
+  color: transparent;
+  background: linear-gradient(90deg, transparent 0%, #facc15 50%, transparent 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  animation: shine 2s infinite linear;
+  text-transform: uppercase;
+}
+
+.loading-subtext {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.minimal-progress {
+  width: 40px;
+  height: 1px;
+  background: rgba(250, 204, 21, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.minimal-progress::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #facc15;
+  animation: progressRun 1.5s infinite cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* --- 3. ENTRANCE ANIMATIONS (KARTLAR ÜÇÜN) --- */
+.content-ready .fade-in-top { animation: animTop 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.1s; }
+.content-ready .fade-in-right { animation: animRight 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.3s; }
+.content-ready .fade-in-left { animation: animLeft 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.4s; }
+.content-ready .fade-in-bottom { animation: animBottom 1.2s forwards cubic-bezier(0.16, 1, 0.3, 1) 0.6s; }
+
+@keyframes animTop { from { opacity: 0; transform: translateY(-80px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes animRight { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes animLeft { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes animBottom { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 4. BENTO GRID & ITEMS --- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.bento-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 35px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  opacity: 0; /* Animasiya qədər gizli */
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.bento-item:hover { border-color: rgba(250, 204, 21, 0.3); transform: translateY(-5px); }
+
+.bio-card { grid-column: span 8; }
+.accordion-card { grid-column: span 4; }
+.tech-card { grid-column: span 7; }
+.impact-card { grid-column: span 5; background: #0a0a0a !important; border: 1px solid rgba(250, 204, 21, 0.1) !important; }
+
+/* --- 5. TYPOGRAPHY --- */
+.massive-title {
+  font-size: 82px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -3px;
+  background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: letter-spacing 0.8s ease;
+}
+
+.massive-title:hover { letter-spacing: 2px; }
+
+.large-text {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #aaa;
+  margin-top: 25px;
+  transition: color 0.5s ease;
+}
+
+.bio-card:hover .large-text { color: #fff; }
+
+.card-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.05);
+  padding: 5px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.card-tag::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #facc15;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #facc15;
+}
+
+/* --- 6. ACCORDION --- */
+.accordion-container { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+
+.accordion-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.accordion-header { display: flex; justify-content: space-between; align-items: center; }
+.acc-left { display: flex; align-items: center; gap: 15px; }
+.acc-left h5 { font-size: 18px; font-weight: 700; margin: 0; }
+
+.arrow-icon { transition: transform 0.4s ease; color: #555; }
+.arrow-icon.rotate { transform: rotate(180deg); color: #facc15; }
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+
+.accordion-item.active .accordion-content { max-height: 150px; margin-top: 15px; }
+.accordion-inner-wrapper { padding-left: 35px; animation: fadeIn 0.5s ease forwards; }
+
+/* --- 7. TECH GRID --- */
+.tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+
+.tech-box {
+  height: 110px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s;
+}
+
+.tech-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: 0.5s;
+}
+
+.tech-details {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tech-details p { color: #000; font-size: 11px; font-weight: 800; text-align: center; margin: 0; }
+.tech-box:hover .tech-main { transform: translateY(-20px); opacity: 0; }
+.tech-box:hover .tech-details { top: 0; }
+
+/* --- 8. IMPACT METRICS --- */
+.impact-centered-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 20px;
+}
+
+.impact-main-center h4 {
+  font-size: 72px;
+  font-weight: 900;
+  margin: 0;
+  color: #facc15;
+  background: linear-gradient(to bottom, #fff, #facc15);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.growth-bars-center { display: flex; align-items: flex-end; gap: 6px; height: 40px; }
+.bar { width: 6px; background: #facc15; border-radius: 10px; animation: grow 1.5s infinite alternate; }
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #facc15;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #facc15;
+}
+
+/* --- 9. KEYFRAMES --- */
+@keyframes shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes glimmerSlide { 0% { transform: translate(-50%, -20px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translate(-50%, 40px); opacity: 0; } }
+@keyframes progressRun { 0% { left: -100%; } 100% { left: 100%; } }
+@keyframes grow { from { height: 30%; } to { height: 100%; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 6. PREMIUM ACCORDION --- */
+.accordion-container { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 15px; 
+  margin-top: 10px; 
+}
+
+.accordion-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+/* Sol tərəfdəki aktivlik xətti */
+.accordion-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #facc15;
+  transform: scaleY(0);
+  transition: transform 0.4s ease;
+}
+
+.accordion-item.active::before {
+  transform: scaleY(1);
+}
+
+/* Hover və Active zamanı arxa fon parıltısı */
+.accordion-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(250, 204, 21, 0.2);
+  transform: translateX(5px); /* Premium sürüşmə effekti */
+}
+
+.accordion-item.active {
+  background: rgba(250, 204, 21, 0.03);
+  border-color: rgba(250, 204, 21, 0.4);
+  box-shadow: inset 0 0 20px rgba(250, 204, 21, 0.05);
+}
+
+.accordion-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+
+.acc-left { 
+  display: flex; 
+  align-items: center; 
+  gap: 18px; 
+}
+
+/* İkonların rəngi */
+.acc-left svg {
+  color: #888;
+  transition: color 0.4s ease;
+}
+
+.accordion-item:hover .acc-left svg,
+.accordion-item.active .acc-left svg {
+  color: #facc15;
+  filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.5));
+}
+
+.acc-left h5 { 
+  font-size: 19px; 
+  font-weight: 700; 
+  margin: 0; 
+  color: #ccc;
+  transition: color 0.4s ease;
+}
+
+.accordion-item.active h5 {
+  color: #fff;
+}
+
+.arrow-icon { 
+  font-size: 1.2rem;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+  color: #444; 
+}
+
+.accordion-item.active .arrow-icon { 
+  transform: rotate(180deg); 
+  color: #facc15; 
+}
+
+/* Content hissəsi */
+.accordion-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-item.active .accordion-content { 
+  max-height: 200px; 
+  opacity: 1;
+  margin-top: 20px; 
+}
+
+.accordion-inner-wrapper { 
+  padding-left: 45px; 
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  margin-left: 10px;
+}
+
+.accordion-inner-wrapper p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #888;
+  margin: 0;
+}
+/* --- 10. ABOUT MOBILE RESPONSIVE --- */
+@media (max-width: 992px) {
+  .about-section {
+    padding: 80px 15px; /* Mobildə nəfəs almaq üçün yer qalsın */
+  }
+
+  .massive-title {
+    font-size: 48px !important; /* Başlığı kiçildirik */
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .bento-grid {
+    display: flex !important; /* Grid-dən Flex-ə keçirik ki, tək sütun olsun */
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bento-item {
+    grid-column: span 12 !important; /* Bütün kartlar tam eni tutsun */
+    padding: 30px 20px !important;
+    border-radius: 25px !important;
+  }
+
+  /* Bio Kartın mətni */
+  .large-text {
+    font-size: 16px !important;
+    line-height: 1.6;
+  }
+
+  /* Accordion hissəsi */
+  .accordion-inner-wrapper {
+    padding-left: 15px !important; /* Mobildə çox sola itələməyək */
+    margin-left: 5px;
+  }
+
+  .acc-left h5 {
+    font-size: 16px !important;
+  }
+
+  /* Tech Grid - 3 sütun yerinə 2 sütun (daha yaxşı görünür) */
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px;
+  }
+
+  .tech-box {
+    height: 90px !important;
+  }
+
+  /* Impact (500%) Kartı */
+  .impact-main-center h4 {
+    font-size: 56px !important; /* Rəqəmi biraz balacalaşdırdıq */
+  }
+
+  /* Loader Mobildə */
+  .reveal-text {
+    font-size: 28px !important;
+    letter-spacing: 6px !important;
+  }
+}
+
+/* Kiçik telefonlar üçün əlavə (iPhone SE və s.) */
+@media (max-width: 480px) {
+  .massive-title {
+    font-size: 38px !important;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr !important; /* Çox kiçik ekranlarda tək sütun */
+  }
+
+  .impact-main-center h4 {
+    font-size: 48px !important;
+  }
+}
+/* 1. Loader-in ana stili (Həm Desk, həm Mobil üçün stabil) */
+.premium-luxury-loader {
+  position: absolute; /* Global olmasın deyə ancaq About-un daxilində qalır */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 500px; /* Mobildə loaderin görünməsi üçün mütləqdir */
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* Üst menyunu bağlamasın, amma məzmunu örtsün */
+}
+
+/* 2. Loaderin içindəki elementlərin mərkəzlənməsi */
+.loader-visual-wrapper {
+  position: sticky; /* BU ÇOX VACİBDİR: Skrol harada olsa da, mətni ekranın ortasında saxlayır */
+  top: 50vh; 
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* --- MOBİL ÜÇÜN ÖZƏL ÖLÇÜLƏR --- */
+@media (max-width: 992px) {
+  .about-section {
+    position: relative !important; /* Loaderin istinad nöqtəsi */
+  }
+
+  .reveal-text {
+    font-size: 24px !important;
+    letter-spacing: 6px !important;
+    padding: 0 10px;
+    white-space: nowrap; /* Yazının qırılmaması üçün */
+  }
+
+  .glimmer-line {
+    top: -45px !important;
+    height: 40px !important;
+  }
+
+  .minimal-progress {
+    width: 50px !important;
+    margin-top: 15px;
+  }
+}

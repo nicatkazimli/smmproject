@@ -1,0 +1,435 @@
+/* --- 1. GLOBAL RESET & BASE --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* --- 2. MAIN CONTAINER --- */
+.hero-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 650px;
+  border-radius: 32px;
+  overflow: hidden;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  /* Background setup */
+  background-image: 
+    radial-gradient(circle at 80% 50%, rgba(255, 140, 0, 0.25) 0%, transparent 60%),
+    linear-gradient(to right, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, transparent 80%),
+    url('/woman1.png');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+}
+
+/* --- 3. TOP SECTION (Status & CV) --- */
+.hero-top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status {
+  color: #4ade80;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #4ade80;
+}
+
+.cv-btn {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #000;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cv-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(250, 204, 21, 0.3);
+}
+
+/* --- 4. HERO CONTENT (Text & Titles) --- */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  margin-top: 50px;
+  max-width: 550px;
+}
+
+.role {
+  color: #facc15;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-content h1 {
+  font-size: 88px;
+  color: #fff;
+  line-height: 0.9;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+/* --- 5. STATS SECTION --- */
+.hero-stats {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px 30px;
+  border-radius: 20px;
+  width: fit-content;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1.2s ease-out;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.stat-item:hover { transform: translateY(-5px); }
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 50%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.4));
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* --- 6. NAVIGATION (Desktop) --- */
+.hero-nav-wrapper {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  perspective: 1200px;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 12px 26px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+
+.nav-icon { width: 18px; height: 18px; stroke-width: 2.2; transition: 0.4s; }
+
+.nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.06); transform: translateY(-2px); }
+.nav-item:hover .nav-icon { stroke: #facc15; transform: scale(1.15) rotate(-5deg); }
+
+.nav-item.active { color: #000; background: #fff; }
+.nav-item.active .nav-icon { stroke: #000; }
+.nav-item.active:hover { background: #facc15; }
+
+.menu-toggle { display: none; } /* Desktop-da gizlə */
+
+/* --- 7. MOBILE RESPONSIVE (Final Fixes) --- */
+@media (max-width: 768px) {
+  .hero-container {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background-position: center;
+  }
+
+  .hide-mobile { display: none !important; }
+
+  /* Mətnin aşağı salınması */
+  .hero-content {
+    margin-top: 140px !important;
+    text-align: center;
+    max-width: 100%;
+    padding: 0 20px;
+  }
+
+  .hero-content h1 { font-size: 46px !important; }
+  .role { font-size: 13px !important; }
+
+  /* Statistikanın kiçilməsi */
+  .hero-stats {
+    margin-top: 30px !important;
+    gap: 10px !important;
+    padding: 12px 15px !important;
+    margin-inline: auto !important;
+  }
+
+  .stat-value { font-size: 19px !important; }
+  .stat-label { font-size: 8px !important; letter-spacing: 0.5px; }
+  .stat-divider { height: 25px !important; }
+
+  /* Hamburger/X Button */
+  .menu-toggle {
+    display: flex !important;
+    position: fixed !important;
+    top: 25px;
+    right: 25px;
+    z-index: 9999 !important;
+    width: 48px;
+    height: 48px;
+    background: rgba(250, 204, 21, 0.2) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    border-radius: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .menu-toggle.active { background: #facc15 !important; }
+
+  .hamburger {
+    width: 20px;
+    height: 2px;
+    background: #facc15;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  .hamburger::before, .hamburger::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #facc15;
+    transition: 0.3s;
+  }
+  .hamburger::before { transform: translateY(-7px); }
+  .hamburger::after { transform: translateY(7px); }
+
+  .menu-toggle.active .hamburger { background: transparent !important; }
+  .menu-toggle.active .hamburger::before { transform: rotate(45deg); background: #000 !important; top: 0; }
+  .menu-toggle.active .hamburger::after { transform: rotate(-45deg); background: #000 !important; top: 0; }
+
+  /* Fullscreen Menu Overlay */
+  .hero-nav-wrapper {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    transform: none !important;
+    left: 0 !important;
+    z-index: 9000 !important;
+    background: rgba(5, 5, 5, 0.98) !important;
+    backdrop-filter: blur(40px) saturate(200%) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    opacity: 0;
+    visibility: hidden;
+    clip-path: circle(0% at 90% 5%);
+    transition: all 0.8s cubic-bezier(0.8, 0, 0.2, 1);
+  }
+
+  .hero-nav-wrapper.nav-open {
+    opacity: 1;
+    visibility: visible;
+    clip-path: circle(150% at 90% 5%);
+  }
+
+  .hero-nav {
+    flex-direction: column !important;
+    gap: 25px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .nav-item {
+    font-size: 18px !important;
+    color: rgba(255, 255, 255, 0.4) !important;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+  }
+
+  .nav-open .nav-item { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 768px) {
+  /* 1. Mətn bloku - Daha çox aşağı salındı */
+  .hero-content {
+    /* Əgər 140px azlıq edirdisə, bunu 220px-ə qaldırırıq */
+    margin-top: 220px !important; 
+    text-align: center;
+    padding: 0 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .role {
+    font-size: 12px !important;
+    letter-spacing: 3px;
+    margin-bottom: 15px !important;
+    background: rgba(250, 204, 21, 0.1); /* Yazının arxasına yüngül fon veririk ki, oxunsun */
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px !important; /* Bir az da kiçiltdik ki, üzə keçməsin */
+    line-height: 1.0 !important;
+    font-weight: 900;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8); /* Şəklin üstündə daha net görünməsi üçün */
+  }
+
+  /* 2. Fon şəklinin (qızın) mobildəki yerini tənzimləyirik */
+  .hero-container {
+    /* Şəkli bir az sağa və ya aşağı sıxırıq ki, mətnə yer qalsın */
+    background-position: center 20% !important; /* Şəkli yuxarıya çəkirik, mətn aşağıda qalsın */
+    background-size: cover !important;
+  }
+
+  /* 3. Statistika bölməsi - Mətnin altına tam otursun */
+  .hero-stats {
+    margin-top: 25px !important;
+    transform: scale(0.9); /* Bir az kiçildirik ki, ekranın dibinə dirənməsin */
+  }
+}
+@media (max-width: 768px) {
+  /* 1. Üst hissəni (Status və Menu) bərabərləşdiririk */
+  .hero-top {
+    position: fixed !important; /* Ekranı aşağı çəkəndə də yuxarıda qalsınlar */
+    top: 25px; /* Hər iki elementin yuxarıdan məsafəsi */
+    left: 20px;
+    right: 25px;
+    width: auto;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important; /* Hər ikisini eyni hündürlükdə (ortada) saxlayır */
+    z-index: 10000 !important; /* Menyu wrapperindən də üstdə olmalıdır */
+  }
+
+  .status {
+    font-size: 14px !important; /* Mobildə daha zərif görünməsi üçün */
+    margin: 0 !important;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* 2. Menu Toggle (Status ilə eyni hündürlükdə olması üçün top məsafəsini tənzimləyirik) */
+  .menu-toggle {
+    display: flex !important;
+    position: relative !important; /* Artıq fixed deyil, hero-top-un daxilindədir */
+    top: 0 !important; /* Hero-top artıq bunu idarə edir */
+    right: 0 !important;
+    width: 45px;
+    height: 45px;
+    /* Digər dizayn kodların olduğu kimi qalır... */
+  }
+
+  /* 3. Mətn bloku (Naila Abuzarova) - Üzə düşməməsi üçün daha da aşağı salındı */
+  .hero-content {
+    margin-top: 360px !important; /* Şəklin (üzün) yerləşməsindən asılı olaraq 280px-320px arası ideal olacaq */
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 42px !important;
+    line-height: 1.0;
+  }
+
+  /* 4. Statistika (Trend Monitoring və s.) */
+  .hero-stats {
+    margin-top: 30px !important;
+    transform: scale(0.85); /* Ekrana tam otursun */
+  }
+}

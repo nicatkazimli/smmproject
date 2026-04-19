@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+/* Ümumi Səhifə Ayarları */
+.portfolio-section {
+  height: 180vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020202;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+}
+/* Premium Header Section */
+.portfolio-premium-header {
+  position: absolute;
+  top: 60px;
+  width: 100%;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Çarxa mane olmasın */
+}
+
+.header-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.premium-badge {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: rgba(250, 204, 21, 0.1);
+  padding: 6px 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.05);
+}
+
+.premium-title {
+  font-size: 64px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -2px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #7a7a7a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+.title-underline {
+  width: 80px;
+  height: 3px;
+  background: #333;
+  margin-top: 10px;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.line-glow {
+  width: 100%;
+  height: 100%;
+  background: #facc15;
+  box-shadow: 0 0 15px #facc15;
+  animation: slideGlow 3s ease-in-out infinite;
+}
+
+@keyframes slideGlow {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Çarxın daha yaxşı görünməsi üçün fon tənzimləməsi */
+.portfolio-section {
+  position: relative;
+  min-height: 1000px; /* Başlıq üçün yer ayıraq */
+  background: radial-gradient(circle at center, #0a0a0a 0%, #020202 100%);
+}
+/* Lokal Loading Konteyneri */
+.local-dragon-loader {
+  width: 100%;
+  height: 600px; /* Section hündürlüyü qədər */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.loader-orbit-box {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inner-glow {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #facc15;
+  border-radius: 50%;
+  box-shadow: 0 0 40px 15px rgba(250, 204, 21, 0.5);
+  animation: pulseCore 1.5s ease-in-out infinite;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: #facc15;
+}
+
+.r1 { width: 100px; height: 100px; animation: spinOrbit 1s linear infinite; }
+.r2 { width: 140px; height: 140px; animation: spinOrbit 2s linear infinite reverse; opacity: 0.6; }
+.r3 { width: 180px; height: 180px; animation: spinOrbit 3s linear infinite; opacity: 0.3; }
+
+.loading-tag {
+  position: absolute;
+  bottom: -40px;
+  color: #facc15;
+  font-size: 10px;
+  letter-spacing: 5px;
+  font-weight: 800;
+  animation: blinkText 1s infinite;
+}
+
+@keyframes spinOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 1; }
+}
+
+@keyframes blinkText {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Portfolio Section düzəlişi */
+.portfolio-section {
+  position: relative;
+  background: #020202;
+  overflow: hidden;
+  min-height: 900px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-inner-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.roulette-container {
+    margin-top: 250px;
+  position: relative;
+  width: 850px;
+  height: 850px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-roulette-wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* KARTLARIN STANDART HALI (Çarxda düzülüşü) */
+.project-slot {
+  position: absolute;
+  width: 180px; 
+  height: 250px; 
+  transform-origin: center center;
+  transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+}
+
+.slot-card {
+  width: 100%;
+  height: 100%;
+  background: #111;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Kartın Şəkil Hissəsi */
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: 0.5s ease;
+}
+
+.card-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 7px;
+  color: #facc15;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* Kartın Mətn Hissəsi */
+.card-content {
+  padding: 12px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.result-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #facc15;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.project-desc {
+  font-size: 16px;
+  color: #999;
+  line-height: 1.4;
+  margin: 4px 0 0 0;
+}
+
+/* --- QALİB KARTIN PARTLAYIŞI (TAM STABİL VERSİYA) --- */
+.project-slot.is-winner {
+  z-index: 9999 !important;
+  position: absolute !important; /* Fixed-dən Absolute-ə keçdik ki, çarxın mərkəzinə bağlansın */
+  top: 50% !important;
+  left: 50% !important;
+  
+  width: 250px !important;
+  height: 380px !important;
+
+  /* Kartın mərkəzini tam nöqtəyə gətirmək üçün: */
+  /* Eni 250-dirsə, margin-left: -125px */
+  /* Hündürlüyü 380-dirsə, margin-top: -190px */
+  margin-left: -125px !important;
+  margin-top: -190px !important;
+
+  /* Rotate(0deg) mütləqdir ki, dik dursun. Scale isə böyüdür */
+  /* transform: rotate(0deg) scale(1.2) !important; */
+  
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.project-slot.is-winner .card-image {
+  height: 180px; 
+}
+
+.project-slot.is-winner .slot-card {
+  border: 2px solid #facc15;
+  background: #161616;
+  box-shadow: 0 0 100px rgba(250, 204, 21, 0.5);
+}
+
+.project-slot.is-winner img {
+  filter: grayscale(0%);
+}
+
+/* Saniyəölçən Dairəsi */
+.timer-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #facc15;
+  color: #000;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 11px;
+  z-index: 1001;
+  box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+}
+
+/* SPIN BUTONU */
+.spin-trigger {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease;
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+.spin-trigger.hide-btn {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.5);
+}
+
+.btn-inner {
+  font-weight: 800;
+  font-size: 18px;
+  color: #000;
+}
+
+/* POINTER (OX) */
+.premium-pointer {
+  position: absolute;
+  top: 260px;
+  z-index: 1000;
+}
+
+.pointer-tip {
+  width: 8px;
+  height: 70px;
+  background: #facc15;
+  border-radius: 4px;
+  filter: drop-shadow(0 0 10px #facc15);
+}
+/* --- 10. PORTFOLIO MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .portfolio-section {
+    min-height: 100vh !important; /* Mobildə hündürlüyü ekran boyu edirik */
+    height: auto;
+    padding: 100px 0;
+    overflow: hidden; /* Kartların ekrandan kənara çıxmaması üçün */
+  }
+
+  /* 1. Header (Premium Portfolio yazısı) */
+  .premium-title {
+    font-size: 38px !important; /* Başlıq mobildə kiçilməlidir */
+    letter-spacing: -1px;
+  }
+
+  .portfolio-premium-header {
+    top: 40px;
+  }
+
+  /* 2. Roulette Container (Çarxın Qabı) */
+  .roulette-container {
+    margin-top: 150px !important; /* Mətndən aşağı məsafə */
+    width: 100% !important;
+    height: 350px !important; /* Çarxın hündürlüyünü mobildə azaldırıq */
+    /* Çox vacib: Çarxı kiçiltmək üçün scale istifadə edirik */
+    transform: scale(0.45); /* 850px-lik çarxı mobildə 45% ölçüsünə salırıq */
+    transform-origin: center center;
+  }
+
+  /* 3. Kartların ölçüsü (Mobildə bir az kiçiltsək daha yaxşı olar) */
+  .project-slot {
+    width: 160px !important;
+    height: 220px !important;
+  }
+
+  .brand-name {
+    font-size: 15px !important;
+  }
+
+  .project-desc {
+    font-size: 13px !important;
+  }
+
+  /* 4. Qalib Kart (is-winner) mobildə daha böyük görünməsi üçün */
+  .project-slot.is-winner {
+    /* Scale-i burda artırırıq ki, qalib olanda ekranı tutsun */
+    margin-left: -80px !important; /* Kartın yarısı qədər geri çəkmək */
+    margin-top: -110px !important;
+    width: 160px !important;
+    height: 220px !important;
+  }
+
+  /* 5. Pointer (Sarı Ox) */
+  .premium-pointer {
+    top: 100px !important; /* Mobildə çarx kiçildiyi üçün oxun yerini qaldırırıq */
+    transform: scale(0.8);
+  }
+
+  /* 6. Spin Butonu (Mərkəzdəki düymə) */
+  .spin-trigger {
+    width: 100px !important;
+    height: 100px !important;
+    /* Scale-dən təsirlənməməsi üçün transform-u bura da yazırıq */
+  }
+
+  .btn-inner {
+    font-size: 14px !important;
+  }
+
+  /* 7. Mobildə Loader (Orbit animasiyası) */
+  .loader-orbit-box {
+  }
+}
+
+/* Çox kiçik ekranlar üçün (iPhone SE) */
+@media (max-width: 380px) {
+  .roulette-container {
+    margin-top: 120px !important;
+  }
+  
+  .premium-title {
+    font-size: 32px !important;
+  }
+}
+/* --- 4. QALİB KART (is-winner) MOBİLDƏ MAKSİMUM GÖRÜNÜŞ --- */
+  .project-slot.is-winner {
+    /* Sənin istədiyin yeni ölçülər: En 250px, Hündürlük 300px */
+    width: 450px !important;
+    height: 400px !important;
+
+    /* Kartın tam mərkəzdə durması üçün margin-ləri mütləq dəyişməliyik */
+    /* Eni 250px-dirsə, margin-left: -125px (yarısı qədər geri) */
+    /* Hündürlüyü 300px-dirsə, margin-top: -150px (yarısı qədər yuxarı) */
+    margin-left: -125px !important;
+    margin-top: -150px !important;
+
+    /* Bu scale dəyəri çarxın scale-ini (0.45) kompensasiya edib kartı böyüdəcək */
+    
+    /* Qalan detalların yerində qalır... */
+    z-index: 9999 !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Qalib kartın içindəki şəklin hündürlüyünü də optimallaşdırırıq */
+  .project-slot.is-winner .card-image {
+  }
+  /* --- 4. QALİB KART (is-winner) - DÜZƏLİŞ VƏ DAXİLİ ELEMENTLƏR --- */
+  .project-slot.is-winner {
+    /* Sənin istədiyin yeni ölçülər: En 250px, Hündürlük 300px */
+    width: 250px !important;
+    height: 300px !important;
+
+    /* Kartın tam mərkəzdə durması üçün margin-ləri mütləq dəyişməliyik */
+    margin-left: -125px !important;
+    margin-top: -150px !important;
+
+    /* Bu scale dəyəri çarxın scale-ini (0.45) kompensasiya edib kartı böyüdəcək */
+    
+    /* Qalan detalların yerində qalır... */
+    z-index: 9999 !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Premium sərhəd və parıltı */
+    border: 2px solid #facc15;
+    background: #161616;
+    border-radius: 20px;
+    box-shadow: 0 0 120px rgba(250, 204, 21, 0.6);
+  }
+
+  /* --- DAXİLİ ELEMENTLƏRİN BÖYÜDÜLMƏSİ (is-winner daxilində) --- */
+
+  /* 1. Kartın Şəkli (Image) */
+  .project-slot.is-winner .card-image {
+    height: 140px !important; /* Kiçik kartda 130px idi, böyüdükcə bu da artırılır */
+  }
+
+  .project-slot.is-winner .card-image img {
+    filter: grayscale(0%) !important; /* Qalib kartda rənglər açılır */
+  }
+
+  /* 2. Kartın Mətn Hissəsi (Padding) */
+  .project-slot.is-winner .card-content {
+    padding: 18px !important; /* Daha böyük padding, mətni sıxmasın */
+    gap: 10px !important; /* Elementlər arası məsafə */
+  }
+
+  /* 3. Loqo / Marka Adı (Brand Name) */
+  .project-slot.is-winner .brand-name {
+    font-size: 22px !important; /* Kiçik kartda 17px idi, böyüdükcə bu da artırılır */
+    color: #fff !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+  }
+
+  /* 4. Nəticə Bölməsi (Result Box) */
+  .project-slot.is-winner .result-box {
+    font-size: 18px !important; /* Kiçik kartda 14px idi, böyüdükcə bu da artırılır */
+    color: #facc15 !important;
+    font-weight: 700;
+  }
+
+  /* 5. Layihə Təsviri (Description) */
+  .project-slot.is-winner .project-desc {
+    font-size: 15px !important; /* Kiçik kartda 13px idi, böyüdükcə bu da artırılır */
+    color: #fff !important; /* Mobildə şəklin üzərinə çox düşməməsi üçün daha net rəng */
+    line-height: 1.5;
+    margin: 5px 0 0 0;
+  }
+
+  /* 6. Kart Teqi (Card Tag) - SMM falan */
+  .project-slot.is-winner .card-tag {
+    font-size: 8px !important; /* Kiçik kartda 7px idi */
+    padding: 6px 12px !important;
+    border-radius: 8px;
+  }
+  /* --- QALİB KARTDA ŞƏKLİN BÖYÜDÜLMƏSİ --- */
+  
+  .project-slot.is-winner .card-image {
+    /* Kartın hündürlüyü 300px olduğu üçün şəkli 180px edirik */
+    height: 180px !important; 
+    border-bottom: 2px solid rgba(250, 204, 21, 0.3); /* Şəkil və mətn arasında qəşəng bir xətt */
+  }
+
+  .project-slot.is-winner .card-image img {
+    filter: grayscale(0%) !important;
+    transform: scale(1.05); /* Şəkli bir az da böyüdürük ki, detallar görünsün */
+    object-fit: cover;
+  }
+
+  /* 1. Tag-ı (SMM, Marketing və s.) daha görünən edək */
+  .project-slot.is-winner .card-tag {
+    font-size: 10px !important;
+    top: 12px !important;
+    left: 12px !important;
+    padding: 6px 14px !important;
+    background: rgba(250, 204, 21, 0.9) !important; /* Arxa fonu sarı edirik ki, şəklin üstündə parlasın */
+    color: #000 !important;
+    font-weight: 800;
+  }
+
+  /* 2. Mətn blokunu şəklin altına səliqəli yığırıq */
+  .project-slot.is-winner .card-content {
+    padding: 12px 15px !important;
+    gap: 5px !important; /* Məsafələri daraldırıq ki, şəkilə daha çox yer qalsın */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* 3. Marka adı və Nəticə */
+  .project-slot.is-winner .brand-name {
+    font-size: 20px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .project-slot.is-winner .result-box {
+    font-size: 16px !important;
+    margin-bottom: 5px !important;
+  }
+
+  /* 4. Təsviri bir az daha kiçik saxlayırıq ki, şəkilə yer qalsın */
+  .project-slot.is-winner .project-desc {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+    color: #ccc !important;
+    /* Əgər yazı çox uzun olsa, 3 sətirdən sonrasını gizləyirik ki, kartdan daşmasın */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
