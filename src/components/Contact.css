@@ -1,0 +1,352 @@
+.contact-section {
+  position: relative;
+  background: #050505;
+  padding: 120px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.contact-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- TEXT STYLES --- */
+.contact-badge {
+  color: #facc15;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  background: rgba(250, 204, 21, 0.1);
+  padding: 8px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+}
+
+.contact-title {
+  font-size: clamp(40px, 6vw, 75px);
+  font-weight: 800;
+  margin: 30px 0 20px;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.contact-title span {
+  background: linear-gradient(to right, #fff, #facc15);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-desc {
+  font-size: 18px;
+  color: #888;
+  line-height: 1.7;
+  max-width: 500px;
+  margin-bottom: 40px;
+}
+
+/* --- SOCIAL GRID --- */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.social-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px 20px;
+  border-radius: 35px;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.main-icon {
+  color: #555;
+  transition: all 0.5s ease;
+}
+
+.social-card:hover .main-icon {
+  color: #facc15;
+  transform: scale(1.1) rotate(-5deg);
+  filter: drop-shadow(0 0 15px rgba(250, 204, 21, 0.4));
+}
+
+.social-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.social-content p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* --- TOOLTIP & HOVER --- */
+.tooltip {
+  position: absolute;
+  bottom: -50px;
+  background: #facc15;
+  color: #000;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  opacity: 0;
+}
+
+.social-card:hover {
+  background: rgba(250, 204, 21, 0.03);
+  border-color: rgba(250, 204, 21, 0.3);
+  transform: translateY(-10px);
+}
+
+.social-card:hover .tooltip {
+  bottom: 25px;
+  opacity: 1;
+}
+
+/* --- MOBILE --- */
+@media (max-width: 992px) {
+  .contact-wrapper { grid-template-columns: 1fr; text-align: center; }
+  .contact-desc { margin: 0 auto 40px; }
+  .social-grid { grid-template-columns: 1fr; }
+  .contact-title { font-size: 45px; }
+}
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  position: relative;
+  z-index: 10; /* Digər elementlərdən üstdə olsun */
+  min-height: 400px; /* Sahənin yox olmaması üçün */
+}
+
+/* Əgər animasiya hələ də problem yaradırsa, müvəqqəti olaraq bunu əlavə et: */
+.social-card {
+  opacity: 1 !important; /* Animasiyasız yoxla, əgər görünürsə deməli problem keyframes-dədir */
+  visibility: visible !important;
+}
+/* Bu hissəni təkrar yoxla və ya əlavə et */
+@keyframes revealCard {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9) translateY(30px); 
+  }
+  to { 
+    opacity: 1; /* Animasiya bitəndə görünən edir */
+    transform: scale(1) translateY(0); 
+  }
+}
+
+/* Kartların animasiya müddətləri */
+.reveal-card-1 { animation: revealCard 0.8s ease forwards 0.3s; opacity: 0; }
+.reveal-card-2 { animation: revealCard 0.8s ease forwards 0.4s; opacity: 0; }
+.reveal-card-3 { animation: revealCard 0.8s ease forwards 0.5s; opacity: 0; }
+.reveal-card-4 { animation: revealCard 0.8s ease forwards 0.6s; opacity: 0; }
+/* --- MAIL CARD STYLING --- */
+.mail-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 25px 35px;
+  border-radius: 25px;
+  margin-top: 40px;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  max-width: 450px;
+}
+
+.mail-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #facc15;
+  transform: translateX(10px);
+}
+
+.mail-icon-box {
+  width: 60px;
+  height: 60px;
+  background: rgba(250, 204, 21, 0.1);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #facc15;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.1);
+}
+
+.mail-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #666;
+  margin: 0;
+}
+
+.mail-link {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.mail-link:hover { color: #facc15; }
+
+/* --- ENTRANCE ANIMATIONS (FADE IN EFFECTS) --- */
+.reveal-top { animation: revealTop 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal-left { animation: revealLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.reveal-left-delay { animation: revealLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; opacity: 0; }
+.reveal-bottom { animation: revealBottom 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards; opacity: 0; }
+
+/* Grid Cards Staggered Animation */
+.reveal-card-1 { animation: revealCard 0.8s ease forwards 0.5s; opacity: 0; }
+.reveal-card-2 { animation: revealCard 0.8s ease forwards 0.6s; opacity: 0; }
+.reveal-card-3 { animation: revealCard 0.8s ease forwards 0.7s; opacity: 0; }
+.reveal-card-4 { animation: revealCard 0.8s ease forwards 0.8s; opacity: 0; }
+
+@keyframes revealTop { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes revealLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes revealBottom { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes revealCard { from { opacity: 0; transform: scale(0.9) translateY(30px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* Floating Animation for Social Cards */
+.social-card {
+  animation: float 6s ease-in-out infinite;
+}
+.social-card:nth-child(even) { animation-delay: 3s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Hover-da TikTok üçün xüsusi rəng (Glitch effect vibe) */
+.social-card.tiktok:hover {
+  border-color: #ff0050;
+  box-shadow: 0 0 30px rgba(255, 0, 80, 0.2);
+}
+.social-card.tiktok:hover .main-icon {
+  color: #00f2ea;
+  filter: drop-shadow(2px 0px 0px #ff0050);
+}
+/* --- GET IN TOUCH STYLING --- */
+.get-in-touch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #facc15;
+  margin-bottom: 15px;
+}
+
+.get-in-touch .dot {
+  width: 8px;
+  height: 8px;
+  background: #facc15;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px #facc15;
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- SOSİAL ŞƏBƏKƏ GÖRÜNMƏ PROBLEMİNİN HƏLLİ --- */
+/* Əgər skrol etmədən animasiya bitirsə deyə opacity-ni başlanğıcda 1 edirik, 
+   amma animasiya işə düşəndə özü tənzimləyəcək */
+
+.social-card {
+  opacity: 0; /* Animasiya başlayana qədər gizli qalır */
+  animation-fill-mode: forwards !important; /* Animasiya bitəndə opacity 1 qalsın */
+  position: relative;
+  z-index: 2;
+}
+
+/* Animasiyaları bir az daha sürətli və dəqiq edirik */
+@keyframes revealCard {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px) scale(0.9); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+.reveal-card-1 { animation: revealCard 0.6s ease-out forwards 0.1s; }
+.reveal-card-2 { animation: revealCard 0.6s ease-out forwards 0.2s; }
+.reveal-card-3 { animation: revealCard 0.6s ease-out forwards 0.3s; }
+.reveal-card-4 { animation: revealCard 0.6s ease-out forwards 0.4s; }
+
+/* Digər Fade-in CSS-ləri */
+.reveal-left { animation: revealLeft 0.8s ease-out forwards; }
+.reveal-top { animation: revealTop 0.8s ease-out forwards; }
+
+@keyframes revealLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealTop {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mail Card Hover Fix */
+.mail-card {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mail-card:hover {
+  transform: translateY(-5px);
+  border-color: #facc15;
+  box-shadow: 0 10px 30px rgba(250, 204, 21, 0.1);
+}
+@media (max-width: 992px) {
+    .get-in-touch{
+        margin-left: 140px;
+        margin-bottom: 40px;
+    }
+}
